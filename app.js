@@ -1,0 +1,101 @@
+/* app.js */
+(function () {
+  const TOTAL_FRAMES = 300;
+  const getFramePath = (index) => `./animation/ezgif-frame-${String(index).padStart(3, '0')}.jpg`;
+
+  const canvas = document.getElementById('animation-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const frameImages = [];
+  let loadedCount = 0;
+
+  // Smooth scroll state (LERP)
+  let targetFrame = 0;
+  let currentFrame = 0;
+  let lastDrawnFrame = -1;
+
+  // High DPI canvas resize handler
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    drawFrame(Math.round(currentFrame));
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+
+  // Preload image frames
+  function preloadImages() {
+    for (let i = 1; i <= TOTAL_FRAMES; i++) {
+      const img = new Image();
+      img.src = getFramePath(i);
+      
+      img.onload = () => {
+        loadedCount++;
+        if (loadedCount === TOTAL_FRAMES) {
+          onAllLoaded();
+        }
+      };
+
+      img.onerror = () => {
+        loadedCount++;
+        if (loadedCount === TOTAL_FRAMES) {
+          onAllLoaded();
+        }
+      };
+
+      frameImages.push(img);
+    }
+  }
+
+  function onAllLoaded() {
+    resizeCanvas();
+    requestAnimationFrame(updateScrollAnimation);
+  }
+
+  // Draw current frame image to canvas keeping aspect ratio centered
+  function drawFrame(frameIdx) {
+    const img = frameImages[frameIdx];
+    if (!img || !img.complete || img.naturalWidth === 0) return;
+
+    const cWidth = canvas.width;
+    const cHeight = canvas.height;
+
+    ctx.clearRect(0, 0, cWidth, cHeight);
+
+    // Calculate aspect ratio fill ("cover")
+    const hRatio = cWidth / img.naturalWidth;
+    const vRatio = cHeight / img.naturalHeight;
+    const ratio = Math.max(hRatio, vRatio);
+
+    const drawWidth = img.naturalWidth * ratio;
+    const drawHeight = img.naturalHeight * ratio;
+
+    const offsetX = (cWidth - drawWidth) / 2;
+    const offsetY = (cHeight - drawHeight) / 2;
+
+    ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, offsetX, offsetY, drawWidth, drawHeight);
+  }
+
+  // Render loop with smooth interpolation (LERP)
+  function updateScrollAnimation() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollTop = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    
+    const scrollProgress = maxScroll > 0 ? Math.min(1, scrollTop / maxScroll) : 0;
+    targetFrame = scrollProgress * (TOTAL_FRAMES - 1);
+
+    // Lerp easing factor (0.1 for silky smooth movement)
+    currentFrame += (targetFrame - currentFrame) * 0.1;
+
+    const frameToRender = Math.round(currentFrame);
+    if (frameToRender !== lastDrawnFrame) {
+      drawFrame(frameToRender);
+      lastDrawnFrame = frameToRender;
+    }
+
+    requestAnimationFrame(updateScrollAnimation);
+  }
+
+  preloadImages();
+})();

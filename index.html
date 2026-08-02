@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thiago.dev - Desenvolvedor Full Stack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Main Animation Canvas (Background) -->
+  <canvas id="animation-canvas"></canvas>
+
+  <!-- Dark Filter Overlay for Background -->
+  <div class="canvas-overlay"></div>
+
+  <!-- Fixed Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-icon">&lt;T/&gt;</span>
+      THIAGO.DEV
+    </div>
+    <ul class="nav-links">
+      <li><a href="#sobre">SOBRE</a></li>
+      <li><a href="#tecnologias">TECNOLOGIAS</a></li>
+      <li><a href="#projetos">PROJETOS</a></li>
+      <li><a href="#servicos">SERVIÇOS</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle Theme">
+        <!-- Sun Icon SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <a href="#contato" class="btn-primary">CONTATO</a>
+    </div>
+  </nav>
+
+  <!-- Page Content Overlay -->
+  <div class="page-content">
+    <!-- Hero Content (Scrolls naturally as user scrolls down) -->
+    <section class="hero" id="home">
+      <div class="hero-subtitle">DESENVOLVEDOR FULL STACK, DESIGNER & IA</div>
+      <h1 class="hero-title">
+        <span class="title-solid">THIAGO</span>
+        <span class="title-outline">MELO</span>
+      </h1>
+      <p class="hero-description">
+        Desenvolvedor Full Stack, Designer Gráfico e entusiasta de Inteligência Artificial,
+        dedicado a transformar ideias em produtos digitais de alta qualidade. Tenho experiência
+        na criação de sistemas completos, interfaces modernas e soluções que unem
+        desempenho, usabilidade e inovação, sempre com foco em entregar experiências
+        intuitivas e resultados que geram valor.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projetos" class="btn-primary">VER PROJETOS &rarr;</a>
+        <a href="#contato" class="btn-secondary">CONTATO</a>
+      </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section class="sobre" id="sobre">
+      <div class="section-header">
+        <span class="section-subtitle">MINHA ESSÊNCIA</span>
+        <h2 class="section-title">SOBRE MIM</h2>
+      </div>
+
+      <div class="sobre-content">
+        <div class="sobre-text">
+          <h3>Transformando ideias complexas em <span class="highlight">soluções elegantes.</span></h3>
+          <p>Sou Desenvolvedor Full Stack, Designer Gráfico e entusiasta de Inteligência Artificial, apaixonado por
+            criar soluções digitais que unem tecnologia, design e inovação. Bacharel em Sistemas de Informação pela
+            Universidade Federal de Viçosa (UFV), atuo há mais de 10 anos desenvolvendo sistemas, interfaces e
+            experiências digitais com foco em qualidade, desempenho e usabilidade.</p>
+          <p>Tenho experiência em desenvolvimento web, design gráfico e criação de produtos digitais completos,
+            utilizando tecnologias como Laravel, Vue.js, JavaScript, PHP e MySQL. Estou sempre em busca de novos
+            desafios, aprendendo novas tecnologias e transformando ideias em soluções intuitivas, modernas e eficientes.
+          </p>
+        </div>
+
+        <div class="sobre-cards">
+          <div class="card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h4>Tecnologias</h4>
+            <p>Domínio em Frontend e Backend, focando em performance.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="6"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+              </svg>
+            </div>
+            <h4>Design/UX</h4>
+            <p>Criação de interfaces intuitivas, modernas e acessíveis.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z">
+                </path>
+                <path
+                  d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z">
+                </path>
+              </svg>
+            </div>
+            <h4>Inteligência Artificial</h4>
+            <p>Integração de LLMs e automação inteligente.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z">
+                </path>
+                <path
+                  d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z">
+                </path>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+              </svg>
+            </div>
+            <h4>Resultados</h4>
+            <p>Foco em métricas, SEO e conversão final.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
