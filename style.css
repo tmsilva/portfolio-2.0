@@ -56,6 +56,7 @@ canvas {
   padding: 2rem 4rem;
   z-index: 100;
   pointer-events: auto;
+  background: rgba(0, 0, 25, 0.5);
 }
 
 .logo {
@@ -390,7 +391,8 @@ canvas {
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, #3366FF, #0047AB); /* Match CONTATO button */
+  background: linear-gradient(135deg, #3366FF, #0047AB);
+  /* Match CONTATO button */
   color: #ffffff;
   border-color: transparent;
   box-shadow: 0 4px 15px rgba(0, 71, 171, 0.3);
@@ -405,7 +407,8 @@ canvas {
 }
 
 .tech-card {
-  background: rgba(100, 200, 255, 0.05); /* Same glass as before */
+  background: rgba(100, 200, 255, 0.05);
+  /* Same glass as before */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -432,7 +435,8 @@ canvas {
 .tech-icon {
   width: 32px;
   height: 32px;
-  color: #3366FF; /* Match Sobre section icons */
+  color: #3366FF;
+  /* Match Sobre section icons */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -868,11 +872,11 @@ canvas {
     padding: 2rem;
     gap: 2rem;
   }
-  
+
   .email-info {
     flex-direction: column;
   }
-  
+
   .scroll-top {
     position: static;
     transform: none;
