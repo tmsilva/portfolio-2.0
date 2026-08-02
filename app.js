@@ -79,9 +79,15 @@
 
   // Render loop with smooth interpolation (LERP)
   function updateScrollAnimation() {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollTop = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const footer = document.querySelector('.footer');
+    if (footer) {
+      // Calcula a posição absoluta do footer na página de forma confiável
+      const footerTop = footer.getBoundingClientRect().top + window.scrollY;
+      maxScroll = Math.max(1, footerTop - window.innerHeight);
+    }
     
+    const scrollTop = Math.max(0, window.scrollY || window.pageYOffset || 0);
     const scrollProgress = maxScroll > 0 ? Math.min(1, scrollTop / maxScroll) : 0;
     targetFrame = scrollProgress * (TOTAL_FRAMES - 1);
 

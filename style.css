@@ -128,8 +128,6 @@ canvas {
   position: relative;
   width: 100%;
   z-index: 10;
-  padding-bottom: 200vh;
-  /* Substitui a scroll-space, dando altura natural ao fluxo para a animação */
 }
 
 /* Hero Section (First View) */
