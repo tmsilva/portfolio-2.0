@@ -70,11 +70,10 @@ canvas {
   color: inherit;
 }
 
-.logo-icon {
-  color: #3366FF;
-  font-weight: 900;
-  font-family: monospace;
-  font-size: 1.2rem;
+.logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
 }
 
 .nav-links {
@@ -813,6 +812,58 @@ canvas {
   border-color: rgba(51, 102, 255, 0.5);
 }
 
+.whatsapp-btn {
+  background: rgba(37, 211, 102, 0.15);
+  border-color: rgba(37, 211, 102, 0.5);
+  color: #25D366;
+}
+
+.whatsapp-btn:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #0b0515;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+}
+
+.linkedin-btn {
+  background: rgba(10, 102, 194, 0.15);
+  border-color: rgba(10, 102, 194, 0.5);
+  color: #0A66C2;
+}
+
+.linkedin-btn:hover {
+  background: #0A66C2;
+  border-color: #0A66C2;
+  color: #ffffff; /* Use white text for better contrast with official blue */
+  box-shadow: 0 0 20px rgba(10, 102, 194, 0.6);
+}
+
+.github-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.github-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b0515;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.instagram-btn {
+  background: rgba(225, 48, 108, 0.15);
+  border-color: rgba(225, 48, 108, 0.5);
+  color: #E1306C;
+}
+
+.instagram-btn:hover {
+  background: #E1306C;
+  border-color: #E1306C;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(225, 48, 108, 0.6);
+}
+
 /* Footer */
 .footer {
   width: 100%;
@@ -834,6 +885,10 @@ canvas {
 
 .footer .logo {
   justify-content: center;
+}
+
+.footer .logo-img {
+  height: 60px;
 }
 
 .copyright {
