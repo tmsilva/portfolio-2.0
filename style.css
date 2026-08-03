@@ -54,7 +54,7 @@ canvas {
   justify-content: space-between;
   align-items: center;
   padding: 2rem 4rem;
-  z-index: 100;
+  z-index: 200;
   pointer-events: auto;
   background: rgba(0, 0, 25, 0.5);
 }
@@ -74,6 +74,16 @@ canvas {
   height: 40px;
   width: auto;
   display: block;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.menu-toggle {
+  display: none;
 }
 
 .nav-links {
@@ -919,22 +929,215 @@ canvas {
   border-color: #3366FF;
 }
 
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 140;
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* Responsive adjustments */
+
+/* Tablet & Smaller Screens */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 1.5rem 2rem;
+  }
+  
+  /* Show hamburger button */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 250;
+    padding: 0;
+  }
+  
+  .menu-toggle .bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+  
+  /* Animate menu toggle on open */
+  .menu-toggle.open .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  
+  .menu-toggle.open .bar:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .menu-toggle.open .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  
+  /* Side menu drawer (left to right) using transform */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    max-width: 80vw;
+    height: 100vh;
+    background: rgba(11, 5, 21, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8rem 2.5rem 3rem 2.5rem;
+    gap: 3rem;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 150;
+    box-shadow: 10px 0 35px rgba(0, 0, 0, 0.6);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .nav-menu.open {
+    transform: translateX(0);
+  }
+  
+  .nav-links {
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+  }
+  
+  .nav-links a {
+    font-size: 1.1rem;
+    display: block;
+    width: 100%;
+  }
+  
+  .nav-actions {
+    width: 100%;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  
+  .nav-actions .btn-primary {
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+  }
+  
+  .sobre, .tecnologias, .projetos, .servicos, .contato {
+    padding: 6rem 2rem;
+  }
+  
+  .sobre-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .email-card {
+    padding: 2rem;
+  }
+  
+  .footer {
+    padding: 2.5rem 2rem;
+  }
+}
+
+/* Mobile & Portrait Tablets */
 @media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+  
+  .sobre, .tecnologias, .projetos, .servicos, .contato {
+    padding: 4rem 1.5rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .sobre-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .projeto-info h3 {
+    font-size: 1.8rem;
+  }
+  
+  .projeto-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+  
+  .projeto-links .btn-primary,
+  .projeto-links .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .outros-projetos-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+  
   .email-card {
     flex-direction: column;
     text-align: center;
-    padding: 2rem;
+    padding: 2rem 1.5rem;
     gap: 2rem;
   }
 
   .email-info {
     flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .email-address {
+    font-size: 1.1rem;
   }
 
   .scroll-top {
     position: static;
     transform: none;
     margin-top: 1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+  
+  .hero-buttons .btn-primary,
+  .hero-buttons .btn-secondary {
+    width: 100%;
   }
 }

@@ -19,20 +19,28 @@
   <div class="canvas-overlay"></div>
 
   <!-- Fixed Navigation Bar -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Navegação principal">
     <a href="#home" class="logo">
       <img src="imgs/Logo-Full.png" alt="Logo Thiago.dev" class="logo-img">
     </a>
-    <ul class="nav-links">
-      <li><a href="#sobre">SOBRE</a></li>
-      <li><a href="#tecnologias">TECNOLOGIAS</a></li>
-      <li><a href="#projetos">PROJETOS</a></li>
-      <li><a href="#servicos">SERVIÇOS</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a href="#contato" class="btn-primary">CONTATO</a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <div class="nav-menu" id="nav-menu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+      <ul class="nav-links">
+        <li><a href="#sobre">SOBRE</a></li>
+        <li><a href="#tecnologias">TECNOLOGIAS</a></li>
+        <li><a href="#projetos">PROJETOS</a></li>
+        <li><a href="#servicos">SERVIÇOS</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#contato" class="btn-primary">CONTATO</a>
+      </div>
     </div>
   </nav>
+  <div class="menu-overlay" id="menu-overlay"></div>
 
   <!-- Page Content Overlay -->
   <div class="page-content">

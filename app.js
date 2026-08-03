@@ -77,17 +77,34 @@
     ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, offsetX, offsetY, drawWidth, drawHeight);
   }
 
+  function getScrollTop() {
+    return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+
+  function getScrollHeight() {
+    return Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+      document.body.offsetHeight,
+      document.documentElement.offsetHeight,
+      document.body.clientHeight,
+      document.documentElement.clientHeight
+    );
+  }
+
   // Render loop with smooth interpolation (LERP)
   function updateScrollAnimation() {
-    let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollTop = getScrollTop();
+    const scrollHeight = getScrollHeight();
+    let maxScroll = scrollHeight - window.innerHeight;
+    
     const footer = document.querySelector('.footer');
     if (footer) {
       // Calcula a posição absoluta do footer na página de forma confiável
-      const footerTop = footer.getBoundingClientRect().top + window.scrollY;
+      const footerTop = footer.getBoundingClientRect().top + scrollTop;
       maxScroll = Math.max(1, footerTop - window.innerHeight);
     }
     
-    const scrollTop = Math.max(0, window.scrollY || window.pageYOffset || 0);
     const scrollProgress = maxScroll > 0 ? Math.min(1, scrollTop / maxScroll) : 0;
     targetFrame = scrollProgress * (TOTAL_FRAMES - 1);
 
@@ -133,6 +150,64 @@
           }
         });
       });
+    });
+  }
+  // Mobile/Tablet Hamburger Menu Toggle with Accessibility & Overlay
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  const menuOverlay = document.getElementById('menu-overlay');
+  const navLinksList = document.querySelectorAll('.nav-menu a');
+
+  function openMenu() {
+    menuToggle.classList.add('open');
+    navMenu.classList.add('open');
+    menuOverlay.classList.add('open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    // Shift focus to the menu dialog for accessibility
+    navMenu.focus();
+  }
+
+  function closeMenu() {
+    menuToggle.classList.remove('open');
+    navMenu.classList.remove('open');
+    menuOverlay.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleMenu(e) {
+    e.stopPropagation();
+    if (navMenu.classList.contains('open')) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  }
+
+  if (menuToggle && navMenu && menuOverlay) {
+    // Add tabindex to navMenu to allow focus for accessibility
+    navMenu.setAttribute('tabindex', '-1');
+
+    menuToggle.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+    // Close menu when clicking a link
+    navLinksList.forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close on Escape key press (Accessibility)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    // Close menu when clicking outside of it
+    document.addEventListener('click', (e) => {
+      if (!navMenu.contains(e.target) && !menuToggle.contains(e.target) && navMenu.classList.contains('open')) {
+        closeMenu();
+      }
     });
   }
 })();
