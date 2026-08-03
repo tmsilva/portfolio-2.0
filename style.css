@@ -823,7 +823,7 @@ canvas {
 }
 
 .whatsapp-btn {
-  background: rgba(37, 211, 102, 0.15);
+  background: rgba(37, 211, 102, 0.25);
   border-color: rgba(37, 211, 102, 0.5);
   color: #25D366;
 }
@@ -836,7 +836,7 @@ canvas {
 }
 
 .linkedin-btn {
-  background: rgba(10, 102, 194, 0.15);
+  background: rgba(10, 102, 194, 0.25);
   border-color: rgba(10, 102, 194, 0.5);
   color: #0A66C2;
 }
@@ -844,12 +844,13 @@ canvas {
 .linkedin-btn:hover {
   background: #0A66C2;
   border-color: #0A66C2;
-  color: #ffffff; /* Use white text for better contrast with official blue */
+  color: #ffffff;
+  /* Use white text for better contrast with official blue */
   box-shadow: 0 0 20px rgba(10, 102, 194, 0.6);
 }
 
 .github-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
@@ -862,7 +863,7 @@ canvas {
 }
 
 .instagram-btn {
-  background: rgba(225, 48, 108, 0.15);
+  background: rgba(225, 48, 108, 0.25);
   border-color: rgba(225, 48, 108, 0.5);
   color: #E1306C;
 }
@@ -956,7 +957,7 @@ canvas {
   .navbar {
     padding: 1.5rem 2rem;
   }
-  
+
   /* Show hamburger button */
   .menu-toggle {
     display: flex;
@@ -970,7 +971,7 @@ canvas {
     z-index: 250;
     padding: 0;
   }
-  
+
   .menu-toggle .bar {
     display: block;
     width: 100%;
@@ -979,20 +980,20 @@ canvas {
     transition: all 0.3s ease;
     border-radius: 2px;
   }
-  
+
   /* Animate menu toggle on open */
   .menu-toggle.open .bar:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
   }
-  
+
   .menu-toggle.open .bar:nth-child(2) {
     opacity: 0;
   }
-  
+
   .menu-toggle.open .bar:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
   }
-  
+
   /* Side menu drawer (left to right) using transform */
   .nav-menu {
     position: fixed;
@@ -1015,23 +1016,23 @@ canvas {
     box-shadow: 10px 0 35px rgba(0, 0, 0, 0.6);
     border-right: 1px solid rgba(255, 255, 255, 0.05);
   }
-  
+
   .nav-menu.open {
     transform: translateX(0);
   }
-  
+
   .nav-links {
     flex-direction: column;
     gap: 2rem;
     width: 100%;
   }
-  
+
   .nav-links a {
     font-size: 1.1rem;
     display: block;
     width: 100%;
   }
-  
+
   .nav-actions {
     width: 100%;
     margin-top: 1rem;
@@ -1040,26 +1041,30 @@ canvas {
     align-items: stretch;
     gap: 1.5rem;
   }
-  
+
   .nav-actions .btn-primary {
     width: 100%;
     padding: 1rem 2rem;
     font-size: 0.9rem;
   }
-  
-  .sobre, .tecnologias, .projetos, .servicos, .contato {
+
+  .sobre,
+  .tecnologias,
+  .projetos,
+  .servicos,
+  .contato {
     padding: 6rem 2rem;
   }
-  
+
   .sobre-content {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  
+
   .email-card {
     padding: 2rem;
   }
-  
+
   .footer {
     padding: 2.5rem 2rem;
   }
@@ -1070,58 +1075,41 @@ canvas {
   .navbar {
     padding: 1rem 1.5rem;
   }
-  
-  .sobre, .tecnologias, .projetos, .servicos, .contato {
+
+  .sobre,
+  .tecnologias,
+  .projetos,
+  .servicos,
+  .contato {
     padding: 4rem 1.5rem;
   }
-  
+
   .section-title {
     font-size: 2.5rem;
   }
-  
+
   .sobre-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
-  
+
   .projeto-info h3 {
     font-size: 1.8rem;
   }
-  
-  .projeto-links {
-    flex-direction: column;
-    width: 100%;
-    gap: 1rem;
-  }
-  
-  .projeto-links .btn-primary,
-  .projeto-links .btn-secondary {
-    width: 100%;
-    text-align: center;
-  }
-  
+
   .outros-projetos-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .servicos-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .email-card {
-    flex-direction: column;
-    text-align: center;
-    padding: 2rem 1.5rem;
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .email-info {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
+  .email-card {
+    padding: 2rem 1.5rem;
   }
-  
+
   .email-address {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 
   .scroll-top {
@@ -1129,15 +1117,74 @@ canvas {
     transform: none;
     margin-top: 1rem;
   }
-  
+}
+
+/* Mobile Phones only (less than 480px) */
+@media (max-width: 480px) {
+  .sobre-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .tech-card {
+    padding: 1.5rem 1rem;
+  }
+
   .hero-buttons {
     flex-direction: column;
     width: 100%;
     gap: 1rem;
   }
-  
+
   .hero-buttons .btn-primary,
   .hero-buttons .btn-secondary {
     width: 100%;
+  }
+
+  .projeto-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  .projeto-links .btn-primary,
+  .projeto-links .btn-secondary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .email-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .email-info {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .email-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0;
+  }
+
+  .email-address {
+    font-size: 1.05rem;
   }
 }
