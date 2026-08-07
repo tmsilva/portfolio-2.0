@@ -1149,7 +1149,7 @@ canvas {
 /* Contato Section */
 .contato {
   width: 100%;
-  padding: 8rem 4rem;
+  padding: 4rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1224,6 +1224,126 @@ canvas {
   font-size: 0.85rem;
   cursor: pointer;
   border: none;
+}
+
+/* 3D Boxy Isometric App Icons Styles */
+.boxy-social-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 2rem auto;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.4));
+}
+
+.boxy-app-icons-svg {
+  width: 100%;
+  height: auto;
+  max-height: 120px;
+  overflow: visible;
+}
+
+.boxy-tile {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+  cursor: pointer;
+}
+
+.boxy-tile polygon,
+.boxy-tile path {
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+/* 1. WhatsApp Hover Colors */
+.tile-whatsapp:hover {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 12px 22px rgba(37, 211, 102, 0.5));
+}
+
+.tile-whatsapp:hover .side-left {
+  fill: #128C7E !important;
+}
+
+.tile-whatsapp:hover .side-right {
+  fill: #075E54 !important;
+}
+
+.tile-whatsapp:hover .top-face {
+  fill: #25D366 !important;
+  stroke: #25D366 !important;
+}
+
+.tile-whatsapp:hover .icon-path {
+  fill: #FFFFFF !important;
+}
+
+/* 2. LinkedIn Hover Colors */
+.tile-linkedin:hover {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 12px 22px rgba(10, 102, 194, 0.5));
+}
+
+.tile-linkedin:hover .side-left {
+  fill: #004182 !important;
+}
+
+.tile-linkedin:hover .side-right {
+  fill: #002855 !important;
+}
+
+.tile-linkedin:hover .top-face {
+  fill: #0A66C2 !important;
+  stroke: #0A66C2 !important;
+}
+
+.tile-linkedin:hover .icon-path {
+  fill: #FFFFFF !important;
+}
+
+/* 3. GitHub Hover Colors */
+.tile-github:hover {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 12px 22px rgba(128, 90, 213, 0.5));
+}
+
+.tile-github:hover .side-left {
+  fill: #6B46C1 !important;
+}
+
+.tile-github:hover .side-right {
+  fill: #553C9A !important;
+}
+
+.tile-github:hover .top-face {
+  fill: #805AD5 !important;
+  stroke: #805AD5 !important;
+}
+
+.tile-github:hover .icon-path {
+  fill: #FFFFFF !important;
+}
+
+/* 4. Instagram Hover Colors */
+.tile-instagram:hover {
+  transform: translateY(-10px);
+  filter: drop-shadow(0 12px 22px rgba(225, 48, 108, 0.5));
+}
+
+.tile-instagram:hover .side-left {
+  fill: #C13584 !important;
+}
+
+.tile-instagram:hover .side-right {
+  fill: #833AB4 !important;
+}
+
+.tile-instagram:hover .top-face {
+  fill: #E1306C !important;
+  stroke: #E1306C !important;
+}
+
+.tile-instagram:hover .icon-path {
+  fill: #FFFFFF !important;
 }
 
 .social-links {
