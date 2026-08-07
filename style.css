@@ -202,7 +202,8 @@ canvas {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: #0b0515; /* Match body background */
+  background-color: #0b0515;
+  /* Match body background */
   overflow: hidden;
   clip-path: inset(0 0 0 0);
 }
@@ -223,6 +224,7 @@ canvas {
   text-shadow: var(--after-shadow, -10px 0 red);
   animation: animate-glitch var(--after-duration, 3s) infinite linear alternate-reverse;
 }
+
 .glitch:not(.enable-on-hover)::before {
   left: -10px;
   text-shadow: var(--before-shadow, 10px 0 cyan);
@@ -243,6 +245,7 @@ canvas {
   text-shadow: var(--after-shadow, -10px 0 red);
   animation: animate-glitch var(--after-duration, 3s) infinite linear alternate-reverse;
 }
+
 .glitch.enable-on-hover:hover::before {
   content: attr(data-text);
   opacity: 1;
@@ -252,27 +255,89 @@ canvas {
 }
 
 @keyframes animate-glitch {
-  0% { clip-path: inset(20% 0 50% 0); }
-  5% { clip-path: inset(10% 0 60% 0); }
-  10% { clip-path: inset(15% 0 55% 0); }
-  15% { clip-path: inset(25% 0 35% 0); }
-  20% { clip-path: inset(30% 0 40% 0); }
-  25% { clip-path: inset(40% 0 20% 0); }
-  30% { clip-path: inset(10% 0 60% 0); }
-  35% { clip-path: inset(15% 0 55% 0); }
-  40% { clip-path: inset(25% 0 35% 0); }
-  45% { clip-path: inset(30% 0 40% 0); }
-  50% { clip-path: inset(20% 0 50% 0); }
-  55% { clip-path: inset(10% 0 60% 0); }
-  60% { clip-path: inset(15% 0 55% 0); }
-  65% { clip-path: inset(25% 0 35% 0); }
-  70% { clip-path: inset(30% 0 40% 0); }
-  75% { clip-path: inset(40% 0 20% 0); }
-  80% { clip-path: inset(20% 0 50% 0); }
-  85% { clip-path: inset(10% 0 60% 0); }
-  90% { clip-path: inset(15% 0 55% 0); }
-  95% { clip-path: inset(25% 0 35% 0); }
-  100% { clip-path: inset(30% 0 40% 0); }
+  0% {
+    clip-path: inset(20% 0 50% 0);
+  }
+
+  5% {
+    clip-path: inset(10% 0 60% 0);
+  }
+
+  10% {
+    clip-path: inset(15% 0 55% 0);
+  }
+
+  15% {
+    clip-path: inset(25% 0 35% 0);
+  }
+
+  20% {
+    clip-path: inset(30% 0 40% 0);
+  }
+
+  25% {
+    clip-path: inset(40% 0 20% 0);
+  }
+
+  30% {
+    clip-path: inset(10% 0 60% 0);
+  }
+
+  35% {
+    clip-path: inset(15% 0 55% 0);
+  }
+
+  40% {
+    clip-path: inset(25% 0 35% 0);
+  }
+
+  45% {
+    clip-path: inset(30% 0 40% 0);
+  }
+
+  50% {
+    clip-path: inset(20% 0 50% 0);
+  }
+
+  55% {
+    clip-path: inset(10% 0 60% 0);
+  }
+
+  60% {
+    clip-path: inset(15% 0 55% 0);
+  }
+
+  65% {
+    clip-path: inset(25% 0 35% 0);
+  }
+
+  70% {
+    clip-path: inset(30% 0 40% 0);
+  }
+
+  75% {
+    clip-path: inset(40% 0 20% 0);
+  }
+
+  80% {
+    clip-path: inset(20% 0 50% 0);
+  }
+
+  85% {
+    clip-path: inset(10% 0 60% 0);
+  }
+
+  90% {
+    clip-path: inset(15% 0 55% 0);
+  }
+
+  95% {
+    clip-path: inset(25% 0 35% 0);
+  }
+
+  100% {
+    clip-path: inset(30% 0 40% 0);
+  }
 }
 
 .hero-description {
@@ -784,23 +849,301 @@ canvas {
   max-width: 1200px;
 }
 
-.servico-card {
+/* Flip Card Component Styles in Serviços Section */
+@keyframes slideInCode {
+  0% {
+    transform: translateX(-80px);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(0);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateX(80px);
+    opacity: 0;
+  }
+}
+
+.flip-card {
+  position: relative;
+  height: 252px;
+  width: 100%;
+  perspective: 2000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, rgba(20, 25, 40, 0.7) 0%, rgba(10, 15, 28, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(var(--primary-rgb, 51, 102, 255), 0.05);
+  transition: all 0.5s ease;
   display: flex;
   flex-direction: column;
 }
 
-.servico-card h4 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: #fff;
+.flip-card-front {
+  transform: rotateY(0deg);
+  padding: 1.5rem;
+  justify-content: space-between;
 }
 
-.servico-card p {
-  font-size: 0.95rem;
-  line-height: 1.6;
+.flip-card-back {
+  transform: rotateY(180deg);
+  padding: 1.5rem;
+  justify-content: space-between;
+}
+
+.flip-card:hover .flip-card-front,
+.flip-card:hover .flip-card-back,
+.flip-card.flipped .flip-card-front,
+.flip-card.flipped .flip-card-back {
+  border-color: rgba(var(--primary-rgb, 51, 102, 255), 0.35);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 30px rgba(var(--primary-rgb, 51, 102, 255), 0.2);
+}
+
+.flip-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(var(--primary-rgb, 51, 102, 255), 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+/* Animated Code Lines on Front */
+.flip-animated-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3.5rem;
+  pointer-events: none;
+}
+
+.flip-code-wrapper {
+  position: relative;
+  width: 180px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 124px;
+}
+
+.flip-code-line {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb, 51, 102, 255), 0.4), transparent);
+  animation: slideInCode 2.5s ease-in-out infinite;
+  opacity: 0;
+}
+
+.flip-center-icon {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary, #3366ff), rgba(var(--primary-rgb, 51, 102, 255), 0.7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(var(--primary-rgb, 51, 102, 255), 0.35);
+  transition: transform 0.4s ease;
+}
+
+.flip-card:hover .flip-center-icon,
+.flip-card.flipped .flip-center-icon {
+  transform: scale(1.1) rotate(6deg);
+}
+
+/* Front Card Bottom */
+.flip-card-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.flip-card-titles h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.3rem;
+  transition: transform 0.3s ease;
+}
+
+.flip-card-titles p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+  transition: transform 0.3s ease;
+}
+
+.flip-card:hover .flip-card-titles h3,
+.flip-card:hover .flip-card-titles p,
+.flip-card.flipped .flip-card-titles h3,
+.flip-card.flipped .flip-card-titles p {
+  transform: translateY(-2px);
+}
+
+.flip-zap-icon {
+  color: var(--primary, #3366ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.flip-card:hover .flip-zap-icon,
+.flip-card.flipped .flip-zap-icon {
+  transform: scale(1.2) rotate(12deg);
+}
+
+/* Back of Card Content */
+.flip-back-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.flip-back-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary, #3366ff), rgba(var(--primary-rgb, 51, 102, 255), 0.7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.flip-back-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.flip-back-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 0;
+  margin-bottom: 0.85rem;
+  position: relative;
+  z-index: 2;
+}
+
+.flip-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.85rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+  z-index: 2;
+}
+
+.flip-features-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.flip-card:hover .flip-features-list li,
+.flip-card.flipped .flip-features-list li {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.flip-feature-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: rgba(var(--primary-rgb, 51, 102, 255), 0.15);
+  color: var(--primary, #3366ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flip-back-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.flip-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.flip-cta-btn:hover {
+  background: rgba(var(--primary-rgb, 51, 102, 255), 0.15);
+  border-color: rgba(var(--primary-rgb, 51, 102, 255), 0.3);
+  color: #fff;
+  transform: scale(1.02);
+}
+
+.flip-cta-btn .arrow-icon {
+  color: var(--primary, #3366ff);
+  transition: transform 0.3s ease;
+}
+
+.flip-cta-btn:hover .arrow-icon {
+  transform: translateX(4px);
 }
 
 /* Contato Section */
