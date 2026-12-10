@@ -210,4 +210,60 @@
       }
     });
   }
+
+  // Navbar scroll effects (glassmorphism, progress bar & active link highlight)
+  const navbar = document.querySelector('.navbar');
+  const sectionLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  const trackedSections = Array.from(sectionLinks)
+    .map(link => {
+      const target = document.querySelector(link.getAttribute('href'));
+      return target ? { link, target } : null;
+    })
+    .filter(Boolean);
+
+  let navTicking = false;
+
+  function updateNavbarEffects() {
+    navTicking = false;
+    if (!navbar) return;
+
+    const scrollTop = getScrollTop();
+    const docHeight = getScrollHeight() - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+    navbar.classList.toggle('scrolled', scrollTop > 30);
+    navbar.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+    if (trackedSections.length > 0) {
+      const triggerLine = scrollTop + window.innerHeight * 0.32;
+      let activeItem = null;
+
+      for (const item of trackedSections) {
+        const top = item.target.getBoundingClientRect().top + scrollTop;
+        const bottom = top + item.target.offsetHeight;
+        if (triggerLine >= top && triggerLine < bottom) {
+          activeItem = item;
+          break;
+        }
+      }
+
+      trackedSections.forEach(({ link }) => link.classList.remove('active'));
+      if (activeItem) {
+        activeItem.link.classList.add('active');
+      }
+    }
+  }
+
+  function onNavbarScroll() {
+    if (!navTicking) {
+      navTicking = true;
+      requestAnimationFrame(updateNavbarEffects);
+    }
+  }
+
+  if (navbar) {
+    window.addEventListener('scroll', onNavbarScroll, { passive: true });
+    window.addEventListener('resize', onNavbarScroll, { passive: true });
+    updateNavbarEffects();
+  }
 })();

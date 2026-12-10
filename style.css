@@ -56,7 +56,43 @@ canvas {
   padding: 2rem 4rem;
   z-index: 200;
   pointer-events: auto;
-  background: rgba(0, 0, 25, 0.5);
+  background: rgba(0, 0, 25, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #3366FF, #64C8FF, #3366FF);
+  box-shadow: 0 0 12px rgba(51, 102, 255, 0.75);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.navbar.scrolled {
+  padding: 1.15rem 4rem;
+  background: rgba(8, 10, 28, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgba(51, 102, 255, 0.25);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 18px rgba(51, 102, 255, 0.12);
+}
+
+.navbar.scrolled::after {
+  opacity: 1;
 }
 
 .logo {
@@ -68,12 +104,19 @@ canvas {
   letter-spacing: 1px;
   text-decoration: none;
   color: inherit;
+  transition: transform 0.3s ease;
 }
 
 .logo-img {
   height: 40px;
   width: auto;
   display: block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.logo:hover .logo-img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 12px rgba(51, 102, 255, 0.6));
 }
 
 .nav-menu {
@@ -93,17 +136,46 @@ canvas {
 }
 
 .nav-links a {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.25s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3366FF, #64C8FF);
+  box-shadow: 0 0 10px rgba(51, 102, 255, 0.7);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(100, 200, 255, 0.45);
 }
 
 .nav-links a:hover {
-  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -401,8 +473,27 @@ canvas {
 
 /* Nav specific small button override */
 .navbar .btn-primary {
+  position: relative;
+  overflow: hidden;
   padding: 0.7rem 1.8rem;
   font-size: 0.8rem;
+}
+
+.navbar .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.navbar .btn-primary:hover::before {
+  left: 140%;
 }
 
 /* Sobre Section */
@@ -1509,6 +1600,10 @@ canvas {
     padding: 1.5rem 2rem;
   }
 
+  .navbar.scrolled {
+    padding: 1rem 2rem;
+  }
+
   /* Show hamburger button */
   .menu-toggle {
     display: flex;
@@ -1584,6 +1679,11 @@ canvas {
     width: 100%;
   }
 
+  .nav-links a::after {
+    width: 40px;
+    transform-origin: left center;
+  }
+
   .nav-actions {
     width: 100%;
     margin-top: 1rem;
@@ -1625,6 +1725,10 @@ canvas {
 @media (max-width: 768px) {
   .navbar {
     padding: 1rem 1.5rem;
+  }
+
+  .navbar.scrolled {
+    padding: 0.85rem 1.5rem;
   }
 
   .sobre,
