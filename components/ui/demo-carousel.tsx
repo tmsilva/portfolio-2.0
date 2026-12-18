@@ -40,6 +40,17 @@ const PROJECTS_DATA: CarouselItem[] = [
     selectedImage: "/imgs/aurora.jpg",
     alt: "Projeto Aurora",
   },
+  {
+    id: "lumea-estetica",
+    stat: "Lumea Estética",
+    quote:
+      "Site institucional para clínica de estética avançada, apresentando tratamentos personalizados, tecnologias de ponta, estrutura da clínica e agendamento.",
+    author: "HTML · CSS · JavaScript",
+    role: "Site Institucional · Estética Avançada",
+    defaultImage: "/imgs/lumea.jpg",
+    selectedImage: "/imgs/lumea.jpg",
+    alt: "Projeto Lumea Estética",
+  },
 ];
 
 export default function CarouselDemo() {

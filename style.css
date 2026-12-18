@@ -1827,11 +1827,35 @@ canvas {
 
 /* Footer */
 .footer {
+  position: relative;
   width: 100%;
-  padding: 3rem 4rem;
+  padding: 4rem 4rem 3.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
   pointer-events: auto;
+}
+
+.web-threads-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.web-threads-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.footer-threads-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .footer-content {
@@ -1839,6 +1863,7 @@ canvas {
   flex-direction: column;
   align-items: center;
   position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
   gap: 1.5rem;
